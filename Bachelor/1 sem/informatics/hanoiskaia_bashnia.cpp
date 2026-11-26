@@ -11,7 +11,7 @@ void han(int n, int start, int point, int temp) // Рекурсивная фун
 
     cout << start << " => " << point << endl;
 
-    han(n - 1, temp, point, start); // Переносим n-1 колец на конечный стержень
+    han(n - 1, temp, point, start); // Переносим n-1  колец на конечный стержень
 }
 
 int main()
