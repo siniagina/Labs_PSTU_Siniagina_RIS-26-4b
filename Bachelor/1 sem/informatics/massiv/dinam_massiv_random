@@ -1,0 +1,43 @@
+#include <iostream>
+#include <clocale>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    setlocale(LC_ALL, ".65001");
+    srand(time(0)); // Инициализация генератора случайных чисел
+
+    int size;
+    cout << "Введите размер массива: ";
+    cin >> size;
+
+    int* arr = new int[size]; // Создание динамического массива
+
+    for (int i = 0; i < size; i++)
+    {
+        arr[i] = rand() % 100 + 1; // Случайные числа от 1 до 100
+    }
+
+    cout << "Созданный массив: ";
+    for (int i = 0; i < size; i++)
+    {
+        cout << arr[i] << " "; // Вывод элементов массива
+    }
+    cout << endl;
+
+    int sum = 0; // Начальное значение суммы
+
+    for (int i = 0; i < size; i++)
+    {
+        sum += arr[i]; // Подсчет суммы элементов массива
+    }
+
+    cout << "Сумма элементов: " << sum << endl;
+
+    delete[] arr; // Освобождение динамической памяти
+    arr = nullptr; // Обнуление указателя
+
+    return 0;
+}
